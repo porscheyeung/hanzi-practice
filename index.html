@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-HK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一筆一畫 · 中文練字紙</title>
+<meta name="description" content="輸入繁體中文詞語、選擇楷書與格線，即時製作 A4 練字紙。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='6' fill='%23b64432'/%3E%3Cpath d='M6 6h20v20H6z M16 6v20M6 16h20' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="top">
+<div class="brand"><svg viewBox="0 0 44 44" width="42" height="42" fill="none"><rect width="44" height="44" rx="9" fill="#b53e2c"/><g transform="rotate(-4 22 22)" stroke="#fff9ec" stroke-linejoin="round" stroke-width="2.4"><path d="M9 9L35 8L34 35L9 35Z M21 9L22 35 M9 22L34 21"/></g></svg><h1>一筆一畫</h1><span>中文練字紙</span></div>
+<nav><button class="jump" id="preview" aria-label="跳到預覽"><i data-icon="eye"></i></button><button class="light" id="help" aria-label="使用說明"><i data-icon="help"></i><span>使用說明</span></button><button class="primary" id="download" disabled><i data-icon="down"></i><span>下載 PDF</span></button></nav>
+</div></header>
+<main>
+<div class="panel">
+<section>
+<div class="line"><h2><i data-icon="edit"></i>練習內容</h2><button id="clear" class="tiny">清空</button></div>
+<textarea id="words" aria-label="練習內容" maxlength="2400" placeholder="輸入詞語或句子" spellcheck="false">春暖花開　鳥語花香
+風和日麗　山明水秀
+心花怒放　笑口常開
+平安喜樂　身體健康</textarea>
+<div class="line hint"><span id="tip">詞語之間用空格或換行分隔</span><span id="count"></span></div>
+<div class="line presets"><small>例子</small><button data-sample="0">四字詞</button><button data-sample="1">日常詞語</button><button data-sample="2">短句</button></div>
+</section>
+<section>
+<div class="line"><h2><i data-icon="type"></i>楷書字型</h2><button class="tiny" id="fontinfo">字型比較 <span>↗</span></button></div>
+<div class="fonts choices" id="face" role="group" aria-label="楷書字型">
+<button data-v="0" aria-pressed="true"><b class="f0">永</b>芫茜雅楷</button>
+<button data-v="1"><b class="f1">永</b>芫荽</button>
+<button data-v="2"><b class="f2">永</b>霞鶩文楷 TC</button>
+</div>
+<p class="hint" id="fontdesc"></p>
+</section>
+<section class="layout">
+<div class="line"><h2><i data-icon="grid"></i>版面設定</h2><button class="tiny" id="reset"><i data-icon="reset"></i>還原設定</button></div>
+<div class="row"><label>練習方式</label><div class="choices segment" id="mode" role="group" aria-label="練習方式"><button data-v="word">整詞</button><button data-v="letter">逐字</button><button data-v="text">段落</button></div></div>
+<div class="row"><label>書寫方向</label><div class="choices segment" id="dir" role="group" aria-label="書寫方向"><button data-v="h">橫寫</button><button data-v="v">直寫</button></div></div>
+<div class="row"><label>格線</label><div class="choices segment" id="grid" role="group" aria-label="格線"><button data-v="tian"><i data-icon="tian"></i>田字</button><button data-v="mi"><i data-icon="mi"></i>米字</button><button data-v="box"><i data-icon="box"></i>方格</button></div></div>
+<div class="row"><label for="size">格子大小</label><input type="range" id="size" min="12" max="32" step="1" value="21"><output id="mm"></output></div>
+<div class="row"><label for="trace">描寫次數</label><div class="step"><button data-step="-1" aria-label="減少描寫">−</button><output id="trace">1</output><button data-step="1" aria-label="增加描寫">＋</button></div><span class="quiet" id="unit">次</span>
+<div class="choices dots" id="ink" role="group" aria-label="描寫顏色"><button data-v="gray" aria-label="淺灰"></button><button data-v="red" aria-label="淺紅"></button><button data-v="black" aria-label="黑色"></button></div></div>
+<details id="extra"><summary>更多設定</summary>
+<div class="row"><label for="title">紙張標題</label><input id="title" type="text" maxlength="24" value="中文練字紙"></div>
+<div class="row"><label for="blanks">空白練習</label><select id="blanks"><option value="0">不加空白</option><option value="1" selected>留 1 次</option><option value="2">留 2 次</option><option value="3">留 3 次</option><option value="4">留 4 次</option></select></div>
+<div class="row"><label for="scale">字體大小</label><input type="range" id="scale" min="55" max="98" value="82"><output id="ratio"></output></div>
+<div class="row"><label for="linecolor">格線顏色</label><select id="linecolor"><option value="red">朱紅</option><option value="grey">灰黑</option><option value="green">青綠</option></select></div>
+<div class="row"><label for="guide">姓名及日期</label><input type="checkbox" id="guide" checked></div>
+<div class="row"><label for="fill">填滿餘格</label><input type="checkbox" id="fill"><small>在頁尾補上空白格</small></div>
+</details>
+</section>
+</div>
+<div class="workspace">
+<div class="tools"><h2><i data-icon="eye"></i>即時預覽</h2><div class="zoom"><button id="out" aria-label="縮小">−</button><button id="fit" title="適合頁寬">100%</button><button id="in" aria-label="放大">＋</button><button id="print" aria-label="列印" title="列印"><i data-icon="print"></i></button></div></div>
+<div class="desk"><div class="paper"><canvas id="sheet" aria-label="練字紙預覽"></canvas></div></div>
+<div class="foot"><span>A4 · 210 × 297 mm</span><div><button id="prev" aria-label="上一頁">‹</button><span id="pages"></span><button id="next" aria-label="下一頁">›</button></div></div>
+<div id="status" role="status">正在載入楷書字型…</div></div>
+</main>
+<footer>在你的裝置上製作 PDF，輸入內容不會上傳。</footer>
+<dialog id="modal"><div class="line"><h2 id="heading"></h2><button id="close" aria-label="關閉">×</button></div><div id="info"></div></dialog>
+<div id="printarea"></div>
+<script src="app.js"></script></body></html>
